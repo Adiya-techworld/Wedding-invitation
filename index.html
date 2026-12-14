@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b1018">
+  <title>Aditya | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="envelope-intro" id="envelopeIntro">
+    <div class="intro-glow"></div>
+    <p class="intro-mantra hindi">॥ श्री गणेशाय नमः ॥</p>
+    <p class="intro-kicker">YOU ARE CORDIALLY INVITED</p>
+    <button class="envelope-button" id="envelopeButton" aria-label="Open wedding invitation">
+      <span class="envelope-card">
+        <span class="card-flourish">✦ ❧ ✦</span>
+        <span class="card-title">Wedding Invitation</span>
+        <span class="card-names">ADITYA</span>
+        <span class="card-date">23 · 01 · 2027</span>
+      </span>
+      <span class="envelope-back"></span>
+      <span class="envelope-front"></span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-seal">✦</span>
+    </button>
+    <p class="tap-to-open" id="tapToOpen">Tap the envelope to open</p>
+    <p class="intro-hint hindi">सादर आमंत्रित</p>
+  </div>
+
+  <div class="music-control">
+    <button id="musicToggle" aria-label="Play or pause wedding music">♫ <span id="musicLabel">Play music</span></button>
+    <audio id="weddingMusic" loop preload="none" src="assets/wedding-music.mp3"></audio>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="mandala" aria-hidden="true">❀</div>
+      <div class="hero-inner">
+        <p class="eyebrow hindi">॥ श्री गणेशाय नमः ॥</p>
+        <div class="ganesh" aria-hidden="true">ॐ</div>
+        <p class="eyebrow">A CELEBRATION OF LOVE</p>
+        <h1>Wedding<br><em>Invitation</em></h1>
+        <div class="ornament"><span></span> ✦ <span></span></div>
+        <p class="hindi blessing">स्नेह एवं आशीर्वाद सहित</p>
+        <p class="intro">Together with our families, we invite you to celebrate</p>
+        <h2 class="name">ADITYA</h2>
+        <p class="and">&</p>
+        <h2 class="name bride-name">NEETU</h2>
+        <p class="date-line">25 JANUARY 2027</p>
+        <button class="open-invite" id="openInvite">Explore celebrations <span>↓</span></button>
+      </div>
+      <div class="corner corner-tl">❧</div><div class="corner corner-br">❧</div>
+    </section>
+
+    <section class="section welcome" id="invitation">
+      <p class="eyebrow">WITH JOY IN OUR HEARTS</p>
+      <h2>Two hearts, one beautiful journey</h2>
+      <p class="hindi">दो परिवारों के मिलन और नए रिश्तों की शुरुआत के इस शुभ अवसर पर,</p>
+      <p>your presence and blessings will make our celebration even more special.</p>
+      <div class="ornament"><span></span> ❧ <span></span></div>
+      <p class="signature">With love,<br><strong>Shrivastava Family</strong></p>
+    </section>
+
+    <section class="events-section" id="events" aria-label="Wedding events">
+      <div class="events-heading">
+        <p class="eyebrow">CELEBRATE WITH US</p>
+        <h2>Our Wedding Celebrations</h2>
+        <p class="hindi">खुशियों के पाँच रंग, अपनों के संग</p>
+        <p class="swipe-hint">Swipe to explore <span>⟷</span></p>
+      </div>
+      <div class="event-carousel" id="eventCarousel">
+        <button class="carousel-arrow previous" id="previousEvent" aria-label="Previous event">‹</button>
+        <div class="event-window">
+          <div class="event-track" id="eventTrack">
+            <article class="event-slide wedding-theme" aria-label="Wedding Ceremony">
+              <div class="event-art" aria-hidden="true"><span class="art-top">✺</span><span class="art-bottom">❧</span></div>
+              <div class="event-content">
+                <p class="event-number">01 / 05 · THE MAIN CELEBRATION</p>
+                <div class="event-symbol">♕</div>
+                <p class="hindi event-invocation">शुभ विवाह</p>
+                <h3>Wedding Ceremony</h3>
+                <p class="event-description">A sacred beginning, surrounded by the love and blessings of family and friends.</p>
+                <div class="event-divider">✦</div>
+                <div class="event-info"><span>🗓</span><div><b>Date</b><small>Saturday, 25 January 2027</small></div></div>
+                <div class="event-info"><span>🕒</span><div><b>Time</b><small>To be announced</small></div></div>
+                <div class="event-info"><span>⌖</span><div><b>Venue</b><small>Kanha Green,Near L.N.C.T College, Gram Chavni Sadak, Raisen Rd, Bhopal, Madhya Pradesh, 462022</small></div></div>
+              </div>
+            </article>
+
+            <article class="event-slide ganesh-theme" aria-label="Ganesh Pooja">
+              <div class="event-art" aria-hidden="true"><span class="art-top">ॐ</span><span class="art-bottom">❀</span></div>
+              <div class="event-content">
+                <p class="event-number">02 / 05 · SEEKING BLESSINGS</p>
+                <div class="event-symbol">ॐ</div>
+                <p class="hindi event-invocation">श्री गणेश पूजन</p>
+                <h3>Ganesh Pooja</h3>
+                <p class="event-description">We begin every auspicious journey by seeking the blessings of Lord Ganesha.</p>
+                <div class="event-divider">✦</div>
+                <div class="event-info"><span>🗓</span><div><b>Date & Time</b><small>Details to be announced</small></div></div>
+                <div class="event-info"><span>⌖</span><div><b>Venue</b><small>Kanha Green,Near L.N.C.T College, Gram Chavni Sadak, Raisen Rd, Bhopal, Madhya Pradesh, 462022</small></div></div>
+              </div>
+            </article>
+
+            <article class="event-slide haldi-theme" aria-label="Haldi">
+              <div class="event-art" aria-hidden="true"><span class="art-top">✿</span><span class="art-bottom">✺</span></div>
+              <div class="event-content">
+                <p class="event-number">03 / 05 · A SPLASH OF YELLOW</p>
+                <div class="event-symbol">❋</div>
+                <p class="hindi event-invocation">हल्दी की रस्म</p>
+                <h3>Haldi</h3>
+                <p class="event-description">A joyful celebration filled with sunshine, marigolds, laughter and lovely traditions.</p>
+                <div class="event-divider">✦</div>
+                <div class="event-info"><span>🗓</span><div><b>Date & Time</b><small>Details to be announced</small></div></div>
+                <div class="event-info"><span>⌖</span><div><b>Venue</b><small>Kanha Green,Near L.N.C.T College, Gram Chavni Sadak, Raisen Rd, Bhopal, Madhya Pradesh, 462022</small></div></div>
+              </div>
+            </article>
+
+            <article class="event-slide mehndi-theme" aria-label="Mehndi">
+              <div class="event-art" aria-hidden="true"><span class="art-top">❧</span><span class="art-bottom">❀</span></div>
+              <div class="event-content">
+                <p class="event-number">04 / 05 · PATTERNS OF LOVE</p>
+                <div class="event-symbol">❦</div>
+                <p class="hindi event-invocation">मेहंदी की शाम</p>
+                <h3>Mehndi</h3>
+                <p class="event-description">Intricate henna, beautiful hands, music and memories painted with love.</p>
+                <div class="event-divider">✦</div>
+                <div class="event-info"><span>🗓</span><div><b>Date & Time</b><small>Details to be announced</small></div></div>
+                <div class="event-info"><span>⌖</span><div><b>Venue</b><small>Kanha Green,Near L.N.C.T College, Gram Chavni Sadak, Raisen Rd, Bhopal</small></div></div>
+              </div>
+            </article>
+
+            <article class="event-slide sangeet-theme" aria-label="Sangeet">
+              <div class="event-art" aria-hidden="true"><span class="art-top">♫</span><span class="art-bottom">✧</span></div>
+              <div class="event-content">
+                <p class="event-number">05 / 05 · MUSIC & MAGIC</p>
+                <div class="event-symbol">♫</div>
+                <p class="hindi event-invocation">संगीत की महफ़िल</p>
+                <h3>Sangeet</h3>
+                <p class="event-description">An evening of music, dance, smiles and unforgettable family performances.</p>
+                <div class="event-divider">✦</div>
+                <div class="event-info"><span>🗓</span><div><b>Date & Time</b><small>Details to be announced</small></div></div>
+                <div class="event-info"><span>⌖</span><div><b>Venue</b><small>Kanha Green,Near L.N.C.T College, Gram Chavni Sadak, Raisen Rd, Bhopal, Madhya Pradesh, 462022</small></div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button class="carousel-arrow next" id="nextEvent" aria-label="Next event">›</button>
+      </div>
+      <div class="carousel-footer">
+        <div class="event-dots" id="eventDots" aria-label="Choose an event">
+          <button class="event-dot active" data-index="0" aria-label="Wedding Ceremony" aria-current="true"></button>
+          <button class="event-dot" data-index="1" aria-label="Ganesh Pooja"></button>
+          <button class="event-dot" data-index="2" aria-label="Haldi"></button>
+          <button class="event-dot" data-index="3" aria-label="Mehndi"></button>
+          <button class="event-dot" data-index="4" aria-label="Sangeet"></button>
+        </div>
+        <p id="eventCounter">01 / 05</p>
+      </div>
+    </section>
+
+    <section class="section countdown-section" id="countdown">
+      <p class="eyebrow">THE BIG DAY IS APPROACHING</p>
+      <h2>Counting every moment</h2>
+      <p class="hindi">शुभ विवाह समारोह</p>
+      <div class="countdown" aria-label="Countdown to wedding day">
+        <div><strong id="days">---</strong><span>Days</span></div>
+        <div><strong id="hours">--</strong><span>Hours</span></div>
+        <div><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+      <p class="date-large">23 <span>•</span> 01 <span>•</span> 2027</p>
+      <p>Saturday · 25 January 2027</p>
+    </section>
+
+    <section class="section closing">
+      <div class="closing-flower">✿</div>
+      <p class="hindi">आपका स्नेह और आशीर्वाद ही हमारा सबसे बड़ा उपहार है।</p>
+      <h2>We can't wait<br>to celebrate with you!</h2>
+      <p class="eyebrow">SAVE THE DATE · 23.01.2027</p>
+      <p class="footer-name">ADITYA <span>&</span> NEETU</p>
+    </section>
+  </main>
+  <footer>Made with love · Wedding celebration 2027</footer>
+  <script src="script.js"></script>
+</body>
+</html>
