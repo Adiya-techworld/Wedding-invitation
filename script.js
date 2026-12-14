@@ -44,8 +44,65 @@ const eventTrack = $("eventTrack");
 const eventSlides = Array.from(document.querySelectorAll(".event-slide"));
 const eventDots = Array.from(document.querySelectorAll(".event-dot"));
 let currentEvent = 0;
+let audioContext = null;
+let musicPlaying = false;
+let melodyTimer = null;
+let droneNodes = [];
+let melodyStep = 0;
+const eventTunes = [
+  {root:146.83, notes:[293.66,349.23,392.00,440.00,392.00,349.23,329.63,293.66]},
+  {root:130.81, notes:[261.63,329.63,392.00,440.00,392.00,329.63,293.66,261.63]},
+  {root:164.81, notes:[329.63,392.00,440.00,493.88,440.00,392.00,369.99,329.63]},
+  {root:146.83, notes:[293.66,369.99,440.00,493.88,440.00,369.99,349.23,293.66]},
+  {root:174.61, notes:[349.23,392.00,440.00,523.25,493.88,440.00,392.00,349.23]}
+];
+function playMelodyNote(frequency) {
+  if (!audioContext) return;
+  const now = audioContext.currentTime;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(frequency, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.055, now + 0.035);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.95);
+}
+function stopEventTune() {
+  if (melodyTimer) window.clearInterval(melodyTimer);
+  melodyTimer = null;
+  droneNodes.forEach(node => { try { node.stop(); } catch {} });
+  droneNodes = [];
+}
+function setEventTune(index) {
+  if (!audioContext || !musicPlaying) return;
+  stopEventTune();
+  const tune = eventTunes[index];
+  const now = audioContext.currentTime;
+  [tune.root / 2, tune.root * 0.75].forEach((frequency, i) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = i === 0 ? "sine" : "triangle";
+    oscillator.frequency.value = frequency;
+    gain.gain.value = i === 0 ? 0.018 : 0.008;
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    droneNodes.push(oscillator);
+  });
+  melodyStep = 0;
+  playMelodyNote(tune.notes[melodyStep++]);
+  melodyTimer = window.setInterval(() => {
+    playMelodyNote(tune.notes[melodyStep % tune.notes.length]);
+    melodyStep++;
+  }, 720);
+}
 function showEvent(index) {
   currentEvent = (index + eventSlides.length) % eventSlides.length;
+  if (musicPlaying) setEventTune(currentEvent);
   eventTrack.style.transform = `translateX(-${currentEvent * 100}%)`;
   eventSlides.forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== currentEvent)));
   eventDots.forEach((dot, i) => {
@@ -78,18 +135,28 @@ document.addEventListener("keydown", event => {
 });
 showEvent(0);
 
-// Background music: add assets/wedding-music.mp3 to enable playback.
-const music = $("weddingMusic");
+// Original browser-generated instrumental themes: no external audio file required.
 $("musicToggle").addEventListener("click", async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      $("musicLabel").textContent = "Pause music";
-    } catch {
-      $("musicLabel").textContent = "Add music file";
-    }
-  } else {
-    music.pause();
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    $("musicLabel").textContent = "Music unavailable";
+    return;
+  }
+  if (!audioContext) audioContext = new AudioContextClass();
+  if (musicPlaying) {
+    musicPlaying = false;
+    stopEventTune();
     $("musicLabel").textContent = "Play music";
+    $("musicToggle").setAttribute("aria-pressed", "false");
+  } else {
+    try {
+      await audioContext.resume();
+      musicPlaying = true;
+      setEventTune(currentEvent);
+      $("musicLabel").textContent = "Pause music";
+      $("musicToggle").setAttribute("aria-pressed", "true");
+    } catch {
+      $("musicLabel").textContent = "Tap to play";
+    }
   }
 });
