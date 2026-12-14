@@ -291,3 +291,19 @@ footer{text-align:center;background:var(--deep);color:#c9a96b;padding:18px;font:
  .panel-heading h3{font-size:27px}
  .venue-address,.contact-intro{font-size:16px}
 }
+
+
+/* Image-only event cards: artwork contains all event wording and details. */
+.event-carousel{max-width:560px}
+.event-window{width:min(100%,460px);margin:0 auto;background:#f8f0df;border:1px solid #c9aa69}
+.event-slide{display:block;min-height:0;height:auto;padding:0;background:#f8f0df!important;color:inherit}
+.event-slide:before,.event-slide:after{display:none}
+.event-photo{position:relative;display:block;inset:auto;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;z-index:1}
+.event-art,.event-content{display:none!important}
+@media(max-width:620px){
+  .event-carousel{max-width:100%;gap:6px}
+  .event-window{width:min(88vw,420px);border-radius:7px}
+  .event-slide{min-height:0;padding:0}
+  .event-photo{width:100%;height:auto;object-fit:contain}
+  .carousel-arrow{top:50%}
+}
