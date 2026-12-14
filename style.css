@@ -186,3 +186,108 @@ footer{text-align:center;background:var(--deep);color:#c9a96b;padding:18px;font:
   .art-top,.art-bottom{font-size:100px}
 }
 @media(prefers-reduced-motion:reduce){.event-track{transition:none}.envelope-button,.envelope-flap,.envelope-card{transition:none!important;animation:none!important}}
+
+/* Refined portrait event cards for smaller screens */
+@media(max-width:620px){
+  .events-section{padding:58px 10px 44px}
+  .events-heading{margin-bottom:22px}
+  .events-heading h2{font-size:clamp(31px,8vw,40px);line-height:1.08}
+  .events-heading .hindi{font-size:16px}
+  .swipe-hint{margin-top:14px!important}
+  .event-carousel{display:block;max-width:none}
+  .event-window{width:min(90vw,420px);margin:0 auto;border-radius:8px;box-shadow:0 16px 38px rgba(49,25,15,.22)}
+  .event-slide{
+    min-height:540px;
+    aspect-ratio:.66;
+    padding:30px 20px;
+    border-radius:8px;
+    box-sizing:border-box;
+    background-blend-mode:normal;
+  }
+  .event-slide:before{inset:11px;border-width:1px}
+  .event-slide:after{inset:17px}
+  .event-content{width:100%;max-width:360px;padding:14px 5px}
+  .event-number{font-size:9px;letter-spacing:1.8px;margin-bottom:13px}
+  .event-symbol{font-size:42px}
+  .event-invocation{font-size:16px;margin-top:6px}
+  .event-content h3{font-size:clamp(34px,9vw,46px);line-height:1.02;margin:7px 0 11px}
+  .event-description{font-size:16px;line-height:1.42;max-width:300px}
+  .event-divider{margin:14px 0;font-size:16px}
+  .event-info{max-width:280px;gap:11px;margin:11px auto}
+  .event-info>span{width:32px;height:32px;flex-basis:32px;font-size:15px}
+  .event-info b{font-size:9px;letter-spacing:1.5px;margin-bottom:2px}
+  .event-info small{font-size:16px;line-height:1.2}
+  .art-top,.art-bottom{font-size:108px}
+  .art-top{top:-22px;right:12px}
+  .art-bottom{bottom:-32px;left:8px}
+  .carousel-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:34px;height:34px;flex-basis:34px;background:rgba(255,249,235,.92);box-shadow:0 3px 12px rgba(35,15,10,.2)}
+  .carousel-arrow:hover{transform:translateY(-50%) scale(1.04)}
+  .carousel-arrow.previous{left:0}
+  .carousel-arrow.next{right:0}
+  .carousel-footer{margin-top:19px;gap:14px}
+}
+
+@media(max-width:360px){
+  .event-window{width:88vw}
+  .event-slide{padding:25px 16px}
+  .event-content{padding:10px 4px}
+  .event-description{font-size:15px}
+  .event-info{margin:9px auto}
+  .event-info small{font-size:15px}
+}
+
+/* Photo-led event pages */
+.event-slide{background:#3b1b1c!important;color:#fff5df}
+.event-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.event-slide:before{inset:14px;border:1px solid rgba(242,211,145,.9);z-index:1}
+.event-slide:after{inset:22px;border:1px solid rgba(255,244,220,.55);z-index:1}
+.event-slide .event-content{color:#fff4df;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.event-slide .event-number,.event-slide .event-invocation{color:#f5dba9}
+.event-slide .event-symbol,.event-slide .event-divider{color:#ffe0a0}
+.event-slide .event-content h3{color:#fff4dc;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.event-slide .event-description{color:#fff8eb}
+.event-slide .event-info{color:#fff8eb}
+.event-slide .event-info>span{border-color:rgba(255,229,176,.8);color:#ffe0a0;background:rgba(45,18,18,.28)}
+.event-slide .event-info b{color:#f8dca8}
+.event-slide .event-info small{color:#fff8eb}
+.event-slide:has(.event-photo)::after{background:linear-gradient(180deg,rgba(24,10,12,.34),rgba(24,10,12,.7));border-color:rgba(255,240,211,.38)}
+
+/* Venue and family contact page between celebrations and countdown */
+.venue-contact-section{padding:76px 20px 82px;background:#f8f0df;position:relative}
+.venue-contact-section:before{content:"";position:absolute;inset:14px;border:1px solid #c9aa69;pointer-events:none}
+.venue-heading{text-align:center;position:relative;z-index:1;margin:0 auto 30px}
+.venue-heading h2{font-size:clamp(34px,7vw,52px);font-weight:500;color:#5b1018;margin:10px 0}
+.venue-heading .hindi{font-size:18px;color:#76543b}
+.venue-contact-grid{max-width:980px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:1}
+.venue-panel{padding:26px;background:#fffaf0;border:1px solid #d1b577;box-shadow:0 12px 32px rgba(64,31,16,.1);min-width:0}
+.panel-heading{display:flex;align-items:center;gap:13px}
+.panel-icon{width:42px;height:42px;border:1px solid #c7a15c;border-radius:50%;display:grid;place-items:center;color:#8b6228;font-size:22px;flex:0 0 42px}
+.panel-kicker{font:600 9px Arial,sans-serif;letter-spacing:2px;color:#9a7744;margin:0 0 3px}
+.panel-heading h3{font-size:30px;font-weight:500;color:#5b1018;margin:0}
+.venue-address,.contact-intro{font-size:17px;line-height:1.45;color:#684b38;margin:15px 0}
+.map-frame{height:220px;overflow:hidden;border:1px solid #d7c18e;background:#eee5d5}
+.map-frame iframe{width:100%;height:100%;border:0}
+.venue-panel .map-link{margin-top:16px}
+.contact-panel{display:flex;flex-direction:column;justify-content:flex-start}
+.contact-person{display:flex;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid #eadbb9}
+.contact-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f3e5c7;color:#946b2f}
+.contact-person b,.contact-person small{display:block}
+.contact-person b{font-size:20px;font-weight:600;color:#5b1018}
+.contact-person small{font-size:17px;color:#80664c;margin-top:3px;letter-spacing:1px}
+.contact-note{font:11px Arial,sans-serif;letter-spacing:.5px;color:#9a826c;margin-top:20px}
+.contact-flourish{font-size:24px;color:#c29b57;text-align:center;margin-top:auto;padding-top:24px}
+
+/* Mobile layout: portrait photo cards and stacked venue/contact panels */
+@media(max-width:620px){
+ .event-slide{min-height:540px}
+ .event-photo{object-position:center 48%}
+ .venue-contact-section{padding:58px 14px 62px}
+ .venue-contact-section:before{inset:8px}
+ .venue-heading{margin-bottom:22px}
+ .venue-heading h2{font-size:35px}
+ .venue-contact-grid{grid-template-columns:1fr;gap:16px;max-width:440px}
+ .venue-panel{padding:20px 18px}
+ .map-frame{height:205px}
+ .panel-heading h3{font-size:27px}
+ .venue-address,.contact-intro{font-size:16px}
+}
