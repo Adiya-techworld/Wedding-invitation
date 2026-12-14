@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5b1018">
+  <title>Aditya | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="envelope-intro" id="envelopeIntro">
+    <div class="intro-glow"></div>
+    <p class="intro-mantra hindi">॥ श्री गणेशाय नमः ॥</p>
+    <p class="intro-kicker">YOU ARE CORDIALLY INVITED</p>
+    <button class="envelope-button" id="envelopeButton" aria-label="Open wedding invitation">
+      <span class="envelope-card">
+        <span class="card-flourish">✦</span>
+        <span class="card-title">Wedding Invitation</span>
+        <span class="card-names">ADITYA</span>
+        <span class="card-date">23 · 01 · 2027</span>
+      </span>
+      <span class="envelope-back"></span>
+      <span class="envelope-front"></span>
+      <span class="envelope-flap"></span>
+      <span class="envelope-seal">✦</span>
+    </button>
+    <p class="tap-to-open" id="tapToOpen">Tap the envelope to open</p>
+    <p class="intro-hint hindi">सादर आमंत्रित</p>
+  </div>
+
+  <div class="music-control">
+    <button id="musicToggle" aria-label="Play or pause wedding music">♫ <span id="musicLabel">Play music</span></button>
+    <audio id="weddingMusic" loop preload="none" src="assets/wedding-music.mp3"></audio>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="mandala" aria-hidden="true">❀</div>
+      <div class="hero-inner">
+        <p class="eyebrow hindi">॥ श्री गणेशाय नमः ॥</p>
+        <div class="ganesh" aria-hidden="true">ॐ</div>
+        <p class="eyebrow">A CELEBRATION OF LOVE</p>
+        <h1>Wedding<br><em>Invitation</em></h1>
+        <div class="ornament"><span></span> ✦ <span></span></div>
+        <p class="hindi blessing">स्नेह एवं आशीर्वाद सहित</p>
+        <p class="intro">Together with our families, we invite you to celebrate</p>
+        <h2 class="name">ADITYA</h2>
+        <p class="and">&</p>
+        <h2 class="name bride-name">BRIDE'S NAME</h2>
+        <p class="date-line">23 JANUARY 2027</p>
+        <button class="open-invite" id="openInvite">Open invitation <span>↓</span></button>
+      </div>
+      <div class="corner corner-tl">❧</div><div class="corner corner-br">❧</div>
+    </section>
+
+    <section class="section welcome" id="invitation">
+      <p class="eyebrow">WITH JOY IN OUR HEARTS</p>
+      <h2>Two hearts, one beautiful journey</h2>
+      <p class="hindi">दो परिवारों के मिलन और नए रिश्तों की शुरुआत के इस शुभ अवसर पर,</p>
+      <p>your presence and blessings will make our celebration even more special.</p>
+      <div class="ornament"><span></span> ❧ <span></span></div>
+      <p class="signature">With love,<br><strong>Aditya & Family</strong></p>
+    </section>
+
+    <section class="section countdown-section">
+      <p class="eyebrow">THE BIG DAY</p>
+      <h2>Counting every moment</h2>
+      <p class="hindi">शुभ विवाह समारोह</p>
+      <div class="countdown" aria-label="Countdown to wedding day">
+        <div><strong id="days">---</strong><span>Days</span></div>
+        <div><strong id="hours">--</strong><span>Hours</span></div>
+        <div><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+      <p class="date-large">23 <span>•</span> 01 <span>•</span> 2027</p>
+      <p>Saturday · 23 January 2027</p>
+    </section>
+
+    <section class="section details">
+      <p class="eyebrow">JOIN US FOR THE CELEBRATION</p>
+      <h2>Wedding Ceremony</h2>
+      <p class="hindi">आपकी गरिमामयी उपस्थिति सादर प्रार्थनीय है।</p>
+      <div class="detail-card">
+        <div class="detail-icon">✧</div>
+        <h3>Date & Time</h3>
+        <p>Saturday, 23 January 2027</p>
+        <p class="muted">Ceremony time to be announced</p>
+        <div class="thin-line"></div>
+        <div class="detail-icon">⌖</div>
+        <h3>Venue</h3>
+        <p>Venue details coming soon</p>
+        <p class="muted">Please check back for the location.</p>
+        <a class="map-link disabled" href="#" aria-disabled="true">Google Maps link will be added</a>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <div class="closing-flower">✿</div>
+      <p class="hindi">आपका स्नेह और आशीर्वाद ही हमारा सबसे बड़ा उपहार है।</p>
+      <h2>We can't wait<br>to celebrate with you!</h2>
+      <p class="eyebrow">SAVE THE DATE · 23.01.2027</p>
+      <p class="footer-name">ADITYA <span>&</span> BRIDE'S NAME</p>
+    </section>
+  </main>
+  <footer>Made with love · Wedding celebration 2027</footer>
+  <script src="script.js"></script>
+</body>
+</html>
