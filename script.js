@@ -102,7 +102,7 @@ function setEventTune(index) {
 }
 function showEvent(index) {
   currentEvent = (index + eventSlides.length) % eventSlides.length;
-  if (musicPlaying) setEventTune(currentEvent);
+  
   eventTrack.style.transform = `translateX(-${currentEvent * 100}%)`;
   eventSlides.forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== currentEvent)));
   eventDots.forEach((dot, i) => {
@@ -135,32 +135,37 @@ document.addEventListener("keydown", event => {
 });
 showEvent(0);
 
-// Original browser-generated instrumental themes: no external audio file required.
+// Custom wedding background music
+const weddingAudio = $("weddingAudio");
+
 $("musicToggle").addEventListener("click", async () => {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    $("musicLabel").textContent = "Music unavailable";
-    return;
-  }
-  if (!audioContext) audioContext = new AudioContextClass();
-  if (musicPlaying) {
-    musicPlaying = false;
-    stopEventTune();
-    $("musicLabel").textContent = "Play music";
-    $("musicToggle").setAttribute("aria-pressed", "false");
-  } else {
+  if (weddingAudio.paused) {
     try {
-      await audioContext.resume();
-      musicPlaying = true;
-      setEventTune(currentEvent);
+      await weddingAudio.play();
       $("musicLabel").textContent = "Pause music";
       $("musicToggle").setAttribute("aria-pressed", "true");
-    } catch {
+    } catch (error) {
       $("musicLabel").textContent = "Tap to play";
-
+      console.error("Unable to play wedding music:", error);
     }
+  } else {
+    weddingAudio.pause();
+    $("musicLabel").textContent = "Play music";
+    $("musicToggle").setAttribute("aria-pressed", "false");
   }
-});const petalContainer = document.querySelector(".petal-container");
+});
+// Try to autoplay wedding music when the invitation opens
+window.addEventListener("load", async () => {
+  try {
+    await weddingAudio.play();
+    $("musicLabel").textContent = "Pause music";
+    $("musicToggle").setAttribute("aria-pressed", "true");
+  } catch (error) {
+    $("musicLabel").textContent = "Play music";
+  }
+});
+
+const petalContainer = document.querySelector(".petal-container");
 
 if (petalContainer) {
   const petalCount = window.innerWidth < 600 ? 12 : 25;
