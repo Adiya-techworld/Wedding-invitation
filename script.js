@@ -164,7 +164,22 @@ window.addEventListener("load", async () => {
     $("musicLabel").textContent = "Play music";
   }
 });
+// Fallback: Start music on first user interaction if autoplay is blocked
+document.addEventListener("click", async function startMusic() {
+  if (weddingAudio.paused) {
+    try {
+      await weddingAudio.play();
+      $("musicLabel").textContent = "Pause music";
+      $("musicToggle").setAttribute("aria-pressed", "true");
+    } catch (error) {
+      console.error("Unable to play wedding music:", error);
+    }
+  }
 
+  if (!weddingAudio.paused) {
+    document.removeEventListener("click", startMusic);
+  }
+});
 const petalContainer = document.querySelector(".petal-container");
 
 if (petalContainer) {
