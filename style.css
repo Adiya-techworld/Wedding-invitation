@@ -27,7 +27,7 @@ h1 em{font-weight:400;color:var(--gold)}
 .open-invite{border:1px solid var(--gold);background:transparent;color:#fff4d9;padding:13px 22px;letter-spacing:1px;cursor:pointer;transition:.25s}
 .open-invite:hover{background:var(--gold);color:var(--deep)}
 .open-invite span{margin-left:10px}
-.corner{position:absolute;color:var(--gold);font-size:36px;z-index:2}.corner-tl{top:30px;left:32px}.corner-br{bottom:30px;right:32px;transform:rotate(180deg)}
+.corner{position:absolute;color:var(--gold);font-size:28px;z-index:2}.corner-tl{top:30px;left:32px}.corner-br{bottom:30px;right:32px;transform:rotate(180deg)}
 .music-control{position:fixed;right:16px;top:16px;z-index:10}
 .music-control button{background:#fff8e9;color:var(--maroon);border:1px solid var(--gold);border-radius:30px;padding:9px 14px;box-shadow:0 4px 18px #0002;cursor:pointer;font:12px Arial,sans-serif}
 .section{padding:90px 22px;text-align:center;max-width:850px;margin:auto}
@@ -79,7 +79,14 @@ footer{text-align:center;background:var(--deep);color:#c9a96b;padding:18px;font:
 .intro-glow{position:absolute;width: min(82vw,520px);height:min(82vw,520px);
   border:1px solid rgba(226,190,122,.12);border-radius:50%;
   box-shadow:0 0 80px rgba(224,177,93,.12),inset 0 0 70px rgba(224,177,93,.08)}
-.intro-mantra{font-size:clamp(18px,3vw,25px);margin:0 0 12px;z-index:1;color:#f3d99f}
+.intro-mantra{
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  margin: 0 0 14px;
+  z-index: 1;
+  color: #f3d99f;
+  line-height: 1.5;
+}
 .intro-kicker{font-size:10px;letter-spacing:4px;margin:0 0 34px;z-index:1;color:#e9c982}
 .envelope-button{position:relative;width:min(78vw,340px);height:min(51vw,220px);
   border:0;background:transparent;padding:0;cursor:pointer;perspective:900px;z-index:2;
@@ -111,7 +118,7 @@ footer{text-align:center;background:var(--deep);color:#c9a96b;padding:18px;font:
     font-size: clamp(12px, 3.5vw, 15px);
   }
 }
-.card-date{font-size:10px;letter-spacing:3px;color:#98723b}
+.card-date{font-size:13px;font-weight: bold;letter-spacing:3px;color:#98723b}
 .envelope-seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
   z-index:6;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
   color:#f9e6b8;background:radial-gradient(circle at 35% 30%,#d8b66f,#936326);
@@ -446,4 +453,12 @@ footer{text-align:center;background:var(--deep);color:#c9a96b;padding:18px;font:
   .carousel-arrow.next {
     right: 0;
   }
+}#musicToggle {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+#musicToggle span {
+    font-size: 12px;
 }
